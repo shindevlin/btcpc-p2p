@@ -1,0 +1,41 @@
+[package]
+name = "btcpc-p2p"
+version = "0.1.0"
+edition = "2021"
+description = "BTCPC P2P network sidecar — rust-libp2p with Kademlia DHT, gossipsub, Noise_XX"
+authors = ["Shin Devlin <shin@btcpc.network>"]
+
+[[bin]]
+name = "btcpc-p2p"
+path = "src/main.rs"
+
+[dependencies]
+libp2p = { version = "0.55", features = [
+    "tcp",
+    "quic",
+    "noise",
+    "yamux",
+    "gossipsub",
+    "kad",
+    "identify",
+    "ping",
+    "macros",
+    "tokio",
+] }
+tokio = { version = "1", features = ["full"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+futures = "0.3"
+anyhow = "1"
+hex = "0.4"
+dirs-next = "2"
+rand = "0.8"
+tokio-util = { version = "0.7", features = ["codec"] }
+bytes = "1"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
