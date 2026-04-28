@@ -1,5 +1,6 @@
 use std::env;
 
+#[allow(dead_code)]
 pub struct Config {
     pub node_id: String,
     pub p2p_port: u16,
@@ -54,6 +55,7 @@ impl Config {
         Self { node_id, p2p_port, ipc_socket, relay_urls, seed_peers, max_peers, data_dir }
     }
 
+    #[allow(dead_code)]
     pub fn bootstrap_peers() -> Vec<&'static str> {
         vec![
             "/dns4/node1.btcpc.network/tcp/6942/wss",

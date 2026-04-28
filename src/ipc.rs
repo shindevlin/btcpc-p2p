@@ -30,7 +30,7 @@ pub struct IpcMessage {
 
 pub enum IpcCommand {
     Broadcast { data: Value },
-    Send { peer: String, data: Value },
+    Send { #[allow(dead_code)] peer: String, data: Value },
     GetPeers { reply_tx: tokio::sync::oneshot::Sender<Value> },
 }
 

@@ -37,10 +37,12 @@ async fn main() -> Result<()> {
     let ipc_server = IpcServer::new(config.ipc_socket.clone(), cmd_tx, push_tx.clone());
     let p2p_node   = Node::new(config, cmd_rx, push_tx);
 
-    tokio::try_join!(
+    let (r1, r2) = tokio::try_join!(
         tokio::spawn(async move { ipc_server.run().await }),
         tokio::spawn(async move { p2p_node.run().await }),
     )?;
+    r1?;
+    r2?;
 
     Ok(())
 }
